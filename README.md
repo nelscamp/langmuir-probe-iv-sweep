@@ -51,15 +51,15 @@ The analyzer interpolates the zero crossing for floating potential, fits a linea
 
 Saved files start with `#` comment lines holding JSON metadata (date, instrument ID, settings, outcome, and the number of points at the current limit), followed by `Voltage (V),Current (A)` columns. Read them in pandas with `pd.read_csv(path, comment="#")`. Files without the comment lines, like the included example, open as well.
 
-## Results
+## Measured data
 
-The capstone recorded 23 single-probe sweeps, including one documented sweep from −100 V to +100 V. A spline-based analysis of five sweeps gave a project electron temperature of **0.8717 ± 0.0468 eV**. The plasma potential tracked the anode voltage approximately 1:1.
-
-The tool's automated fit of sweep 23 gives **1.559 ± 0.083 eV** over **55.6–59.4 V**, with a floating potential of **51.09 V** and an estimated plasma potential of **59.6 V**. The semi-log plot shows two slopes consistent with a two-temperature, non-Maxwellian electron population, so the fitted temperature depends on the voltage window. The two results also use different fitting methods and sweep counts. [Measured sweep 23 CSV](examples/voltage_current_data_23.csv)
+The capstone's goal was a working probe and acquisition system for the lab's plasma research. The team used this software with the single probe to record 23 I–V sweeps in the argon plasma chamber, including one documented sweep from −100 V to +100 V. Sweep 23 is included so the app and analyzer can be tried without an instrument. [Measured sweep 23 CSV](examples/voltage_current_data_23.csv)
 
 | I–V curve | Semi-log electron current |
 |---|---|
-| ![Measured sweep 23 I–V curve with floating potential and knee estimate](docs/img/sweep-23-iv.png) | ![Semi-log electron current for sweep 23 showing two slopes and the automated fit](docs/img/sweep-23-semilog.png) |
+| ![Measured sweep 23 I–V curve](docs/img/sweep-23-iv.png) | ![Semi-log electron current for sweep 23](docs/img/sweep-23-semilog.png) |
+
+The analyzer's fitted values are estimates that depend on the chosen fit window (see Limitations); they are not the capstone's reported plasma results.
 
 ## Limitations
 
